@@ -17,12 +17,14 @@ const publications = [
   { authors: "Boopal J, Sathee L, Ramasamy R, Pandey R, Chinnasamy V.", year: 2023, title: "Influence of incremental short-term salt stress at the seedling stage on root plasticity, shoot thermal profile and ion homeostasis in contrasting wheat genotypes.", journal: "Agriculture", detail: "13(10), 1946" },
   { authors: "Majumdar S, Ramesh R, et al.", year: 2025, title: "Deciphering the Role of Silicon in Mitigation of Arsenic Toxicity in Soil–Plant Interface — An Overview.", journal: "Silicon", detail: "1–29" },
   { authors: "Kathirvelu D, Singh B, Ramasamy R, Krishna H, Vishwakarma C.", year: 2025, title: "Association of seedling root traits with field-level drought tolerance in wheat (Triticum aestivum).", journal: "Plant Physiology Reports", detail: "30(3), 569–581" },
+  { authors: "Muruganantham Laxmanarayanan, Anjali Basumatary, Ramasamy Ramesh, S. Ajith, Kulendra Nath Das, Prakash Kalita & Sabyasachi Majumdar ", year: 2026, title: "Iron Toxicity Mitigation in Lowland Rice Using Rice Husk and Bamboo Biochar Under Contrasting Moisture Regimes-Insights from Adsorption and Pot Experiments", journal: "Journal of Soil Science and Plant Nutrition", detail: "Volume 26, pages 3238–3256" },
+
 ];
 
 const awards = [
   { title: "Joint CSIR–UGC NET – JRF (Life Sciences)", org: "CSIR, 2025", detail: "All India Rank: 79" },
   { title: "ASRB–NET (Plant Physiology)", org: "Agricultural Scientists Recruitment Board, 2025", detail: "" },
-  { title: "ICAR JRF/SRF Fellowship", org: "Indian Council of Agricultural Research, 2022", detail: "" },
+  { title: "ICAR-JRF/SRF Fellowship", org: "Indian Council of Agricultural Research, 2022", detail: "" },
   { title: "ICAR–NTS (PG) Fellowship", org: "Indian Council of Agricultural Research, 2019", detail: "" },
   { title: "Best Poster Award", org: "National Conference of Plant Physiology, 2023", detail: "Indian Society for Plant Physiology" },
 ];
