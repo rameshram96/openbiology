@@ -386,18 +386,18 @@ export default function HomePage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          padding: "2rem 1rem",
+          padding: "0.01rem 0.5rem",
           textAlign: "center",
           gap: "0.65rem",
         }}>
-          <span style={{ fontSize: "2rem", opacity: 0.18 }}>📝</span>
+          <span style={{ fontSize: "2rem", opacity: 1 }}>📝</span>
           <p style={{
             margin: 0,
             fontSize: "0.78rem",
-            color: "#CCCCCC",
+            color: "#080808",
             fontWeight: 500,
           }}>
-            Articles and tutorials coming soon
+            Click here to view Articles, tutorials and research summaries
           </p>
           <button
             onClick={() => navigate("/blog")}
