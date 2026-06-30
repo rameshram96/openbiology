@@ -12,6 +12,8 @@ import SeedGerminationModule from "./modules/seed_germination/SeedGerminationMod
 import AboutPage         from "./pages/AboutPage";
 import FeedbackPage      from "./modules/feedback/FeedbackPage";
 import AnovaModule from "./modules/anova/AnovaModule";
+import ClusteringModule from "./modules/clustering/ClusteringModule";
+// ...
 // import AnovaModule    from "./modules/anova/AnovaModule";
 
 const TopBar = () => {
@@ -83,6 +85,7 @@ export default function App() {
       <Route path="/feedback"     element={<ModulePage><FeedbackPage /></ModulePage>} />
       <Route path="/about"        element={<AboutPage />} />
       <Route path="/anova" element={<ModulePage><AnovaModule /></ModulePage>} />
+      <Route path="/clustering" element={<ModulePage><ClusteringModule /></ModulePage>} />
       {/* <Route path="/anova" element={<ModulePage><AnovaModule /></ModulePage>} /> */}
     </Routes>
   );

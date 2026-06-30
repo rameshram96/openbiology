@@ -19,20 +19,11 @@ const NAV_SECTIONS = [
 
 const ANALYSIS_MODULES = [
   { id: "correlation",    icon: "⬡", title: "Correlation Analysis",   subtitle: "Pearson · Spearman · Kendall",   desc: "Explore relationships between plant traits with correlation matrices, heatmaps and scatter plots.", status: "ready",  color: "#0072B2" },
-  { 
-    id:       "two-var-correlation",
-    icon:     "◈",
-    title:    "Two-Variable Correlation",
-    subtitle: "Scatter · Regression · Pearson r",
-    desc:     "Explore the relationship between any two numeric traits with scatter plot, linear regression line, R², p-value, and 95% CI band.",
-    status:   "ready",
-    color:    "#E69F00"
-  },
+  { id: "two-var-correlation",icon:     "◈",title:    "Two-Variable Correlation",subtitle: "Scatter · Regression · Pearson r",desc:     "Explore the relationship between any two numeric traits with scatter plot, linear regression line, R², p-value, and 95% CI band.",status:   "ready",color:    "#E69F00"},
   { id: "anova",          icon: "◈", title: "ANOVA Suite",            subtitle: "One-way · Two-way · Three-way",  desc: "Compare means across treatment groups with post-hoc tests — Tukey, Duncan, LSD.",               status: "ready",   color: "#E69F00" },
   { id: "pca",            icon: "◎", title: "Principle Component Analysis(PCA)",     subtitle: "PCA · Cluster · Discriminant",   desc: "Reduce dimensionality and uncover hidden structure in multi-trait phenotypic data.",            status: "ready",   color: "#009E73" },
-  { id:"regression", icon:"◬", title:"Regression", subtitle:"Simple · Multiple · Stepwise",
-  desc:"Model trait relationships with full coefficient tables, ANOVA, R², and diagnostic plots.",
-  status:"ready", color:"#CC79A7" },
+  { id:"regression", icon:"◬", title:"Regression", subtitle:"Simple · Multiple · Stepwise",desc:"Model trait relationships with full coefficient tables, ANOVA, R², and diagnostic plots.",status:"ready", color:"#CC79A7" },
+  {id:       "clustering",icon:     "◆",title:    "Cluster Analysis",subtitle: "K-Means · Hierarchical · DBSCAN",desc:     "Group samples by similarity across numeric traits with PCA cluster overlay, dendrogram, elbow/silhouette diagnostics, and cluster heatmap.",status:   "ready",color:    "#009E73"},
   { id: "nonparametric",  icon: "◇", title: "Non-parametric Tests",   subtitle: "Kruskal-Wallis · Mann-Whitney", desc: "Robust statistical tests for non-normal distributions and small sample sizes.",                 status: "soon",   color: "#D55E00" },
   { id: "descriptive",    icon: "▣", title: "Descriptive Statistics", subtitle: "Mean · SD · CV · Normality",    desc: "Summarize datasets with comprehensive descriptive stats and normality diagnostics.",             status: "soon",   color: "#56B4E9" },
 ];
