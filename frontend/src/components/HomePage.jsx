@@ -44,7 +44,9 @@ const PLANTSCIENCE_MODULES = [
 ];
 
 const BIOINFORMATICS_MODULES = [
-  { id: "ptg-primer",     icon: "✦", title: "PTGprimerDesigner",      subtitle: "Golden Gate · PTG-CRISPR",      desc: "Design Golden Gate assembly primers for PTG-CRISPR constructs following the Xie et al. framework.", status: "ready", color: "#2D9E5F", url: "https://rameshram96.github.io/PTGprimerDesigner" },
+  { id: "ptg-primer",     icon: "✦", title: "PTGprimerDesigner",      subtitle: "Golden Gate · PTG-CRISPR",      
+    desc: "Design Golden Gate assembly primers for PTG-CRISPR constructs following the Xie et al.,2015 framework.", 
+    status: "ready", color: "#2D9E5F" },
   { id: "biosafe",        icon: "◉", title: "BioSafe Primer",         subtitle: "Overlapping PCR Design",        desc: "Design overlapping PCR primers for CRISPR validation with automated specificity checks.",         status: "ready", color: "#1B7A4A", url: "https://rameshram96.github.io/BioSafe-Primer" },
   { id: "haplo",          icon: "◑", title: "Haplotype Viewer",       subtitle: "SNP · Association · 3K Panel",  desc: "Visualize haplotype-phenotype associations from SNP data, with subpopulation filtering.",         status: "soon",  color: "#5B3FA6" },
   { id: "variant",        icon: "⬟", title: "Variant Annotator",      subtitle: "VCF · Effect · Gene Model",     desc: "Annotate plant genome variants with functional effect predictions and gene context.",            status: "soon",  color: "#7B5EA7" },

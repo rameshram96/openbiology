@@ -6,6 +6,7 @@ import PCAModule from "./modules/pca/PCAModule";
 import PEGCalculator from "./modules/peg_calculator/PEGCalculator";
 import PortfolioPage     from "./pages/PortfolioPage";
 import RegressionModule from "./modules/regression/RegressionModule";
+import PTGPrimerDesigner from "./modules/ptg_primer/PTGPrimerDesigner";
 import BlogPage          from "./modules/blog/BlogPage";
 import BlogArticle       from "./modules/blog/BlogArticle";
 import SeedGerminationModule from "./modules/seed_germination/SeedGerminationModule";
@@ -79,6 +80,7 @@ export default function App() {
       <Route path="/regression" element={<ModulePage><RegressionModule /></ModulePage>} />
       <Route path="/peg-calculator" element={<ModulePage><PEGCalculator /></ModulePage>} />
       <Route path="/portfolio"    element={<PortfolioPage />} />
+      <Route path="/ptg-primer" element={<PTGPrimerDesigner />} />
       <Route path="/blog"         element={<BlogPage />} />
       <Route path="/blog/:slug"   element={<BlogArticle />} />
       <Route path="/seed-germination" element={<ModulePage><SeedGerminationModule /></ModulePage>} />
