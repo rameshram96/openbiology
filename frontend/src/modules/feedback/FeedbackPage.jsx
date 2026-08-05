@@ -1,44 +1,9 @@
 
 import { useState } from "react";
 
-/**
- * ─────────────────────────────────────────────────────────────────────────
- * GOOGLE FORM CONFIGURATION
- * ─────────────────────────────────────────────────────────────────────────
- * This form now submits directly to a Google Form's response endpoint —
- * no Apps Script webhook needed. Responses land straight in the Form's
- * linked Google Sheet (Form → Responses → ⋮ → "Select response destination").
- *
- * HOW TO SET THIS UP (5 minutes):
- *
- * 1. Create a Google Form with these fields (any order), one per question:
- *      Category, Name, Email, Module, Subject, Message  → Short answer / paragraph
- *      Rating                                            → Linear Scale 1–5,
- *        or Multiple Choice with options "1","2","3","4","5"
- *    Leave "Rating" NOT required, since the star widget below is optional.
- *
- * 2. Get the form's "formResponse" action URL:
- *      - Open your form → click "Send" → the link icon → copy the link
- *      - It looks like: https://docs.google.com/forms/d/e/1FAIpQLS.../viewform
- *      - Replace "viewform" at the end with "formResponse"
- *      - Paste it below as ACTION_URL
- *
- * 3. Get each field's entry ID:
- *      - Open the live form in a browser
- *      - Right-click each question → "Inspect"
- *      - Find the <input>/<textarea> and look for name="entry.XXXXXXXXX"
- *      - (Fastest way: fill out the form once with dummy data, submit it,
- *        then on the confirmation page click "Edit your response" — the
- *        URL bar will show all entry IDs pre-filled.)
- *      - Paste each entry ID below into ENTRY_IDS
- *
- * Until you fill these in, the form runs in "dev mode" — submissions are
- * logged to the console only, so you can build/test the UI before wiring
- * up the real Google Form.
- * ─────────────────────────────────────────────────────────────────────────
- */
 
-const ACTION_URL = "https://docs.google.com/forms/d/e/YOUR_FORM_ID_HERE/formResponse";
+
+const ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdDnZUOteIcW6Oe4zOW8BIShi2hK0M9hkn_a17cH6zdID4lSw/formResponse?usp=dialog";
 
 const ENTRY_IDS = {
   category: "entry.000000001",
