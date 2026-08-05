@@ -1,7 +1,44 @@
 
 import { useState } from "react";
 
-const ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdDnZUOteIcW6Oe4zOW8BIShi2hK0M9hkn_a17cH6zdID4lSw/formResponse?usp=publish-editor";
+/**
+ * ─────────────────────────────────────────────────────────────────────────
+ * GOOGLE FORM CONFIGURATION
+ * ─────────────────────────────────────────────────────────────────────────
+ * This form now submits directly to a Google Form's response endpoint —
+ * no Apps Script webhook needed. Responses land straight in the Form's
+ * linked Google Sheet (Form → Responses → ⋮ → "Select response destination").
+ *
+ * HOW TO SET THIS UP (5 minutes):
+ *
+ * 1. Create a Google Form with these fields (any order), one per question:
+ *      Category, Name, Email, Module, Subject, Message  → Short answer / paragraph
+ *      Rating                                            → Linear Scale 1–5,
+ *        or Multiple Choice with options "1","2","3","4","5"
+ *    Leave "Rating" NOT required, since the star widget below is optional.
+ *
+ * 2. Get the form's "formResponse" action URL:
+ *      - Open your form → click "Send" → the link icon → copy the link
+ *      - It looks like: https://docs.google.com/forms/d/e/1FAIpQLS.../viewform
+ *      - Replace "viewform" at the end with "formResponse"
+ *      - Paste it below as ACTION_URL
+ *
+ * 3. Get each field's entry ID:
+ *      - Open the live form in a browser
+ *      - Right-click each question → "Inspect"
+ *      - Find the <input>/<textarea> and look for name="entry.XXXXXXXXX"
+ *      - (Fastest way: fill out the form once with dummy data, submit it,
+ *        then on the confirmation page click "Edit your response" — the
+ *        URL bar will show all entry IDs pre-filled.)
+ *      - Paste each entry ID below into ENTRY_IDS
+ *
+ * Until you fill these in, the form runs in "dev mode" — submissions are
+ * logged to the console only, so you can build/test the UI before wiring
+ * up the real Google Form.
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+
+const ACTION_URL = "https://docs.google.com/forms/d/e/YOUR_FORM_ID_HERE/formResponse";
 
 const ENTRY_IDS = {
   category: "entry.000000001",
@@ -264,20 +301,26 @@ export default function FeedbackPage() {
     }
 
     // ── Build the Google Form payload ───────────────────────────────────────
-    const formData = new FormData();
+    // IMPORTANT: Google Forms' formResponse endpoint expects a standard
+    // application/x-www-form-urlencoded body (the same thing a plain HTML
+    // <form> would send) — NOT multipart/form-data. A FormData body sends
+    // multipart, which Google's endpoint silently fails to parse: you get a
+    // new row with a timestamp but every field blank. URLSearchParams sends
+    // urlencoded automatically, which is what actually works here.
+    const params = new URLSearchParams();
     Object.entries(ENTRY_IDS).forEach(([key, entryId]) => {
-      formData.append(entryId, values[key]);
+      params.append(entryId, values[key]);
     });
 
     try {
-      // Google Forms' formResponse endpoint doesn't return a readable
-      // response for cross-origin requests, so "no-cors" is required.
-      // We can't inspect the response, but the submission still succeeds
+      // "no-cors" is required for a cross-origin POST to Forms without CORS
+      // headers. We can't read the response, but the submission still lands
       // server-side as long as the entry IDs and action URL are correct.
       await fetch(ACTION_URL, {
-        method: "POST",
-        mode:   "no-cors",
-        body:   formData,
+        method:  "POST",
+        mode:    "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body:    params.toString(),
       });
       setSubmitted(true);
     } catch (e) {
