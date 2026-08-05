@@ -1,8 +1,20 @@
 
 import { useState } from "react";
 
-// ── Replace this with your Google Apps Script deployment URL ──────────────
-const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzA02CAsPcs5A_UZr84pax7sge0nJoGbIU8FOG9aF2wOhPnWCAnmA4Gz6E20-Xq5bz1/exec";
+const ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdDnZUOteIcW6Oe4zOW8BIShi2hK0M9hkn_a17cH6zdID4lSw/formResponse?usp=publish-editor";
+
+const ENTRY_IDS = {
+  category: "entry.000000001",
+  name:     "entry.000000002",
+  email:    "entry.000000003",
+  module:   "entry.000000004",
+  subject:  "entry.000000005",
+  message:  "entry.000000006",
+  rating:   "entry.000000007",
+};
+
+// True once you've replaced the placeholder action URL above.
+const FORM_IS_READY = !ACTION_URL.includes("YOUR_FORM_ID_HERE");
 
 // ── Constants ─────────────────────────────────────────────────────────────
 
@@ -41,6 +53,7 @@ const MODULES = [
   "Two-Variable Correlation",
   "PCA",
   "Regression",
+  "ANOVA Suite",
   "Seed Germination Analysis",
   "PEG Calculator",
   "PTGprimerDesigner",
@@ -185,7 +198,7 @@ function SuccessScreen({ category, onReset }) {
         color: "#AAAAAA",
         fontFamily: "'DM Mono', monospace",
       }}>
-        Saved to the OpenBiology feedback sheet ✓
+        Saved to the OpenBiology Google Form responses ✓
       </p>
       <button
         onClick={onReset}
@@ -227,33 +240,44 @@ export default function FeedbackPage() {
     setError("");
     setLoading(true);
 
-    const payload = {
-      timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-      category,
-      name:    name.trim()    || "(anonymous)",
-      email:   email.trim()   || "(not provided)",
-      module:  module         || "(none selected)",
-      subject: subject.trim(),
-      message: message.trim(),
-      rating:  rating > 0 ? `${rating}/5` : "(not rated)",
+    const values = {
+      category: CATEGORIES.find(c => c.id === category)?.label || category,
+      name:     name.trim()    || "(anonymous)",
+      email:    email.trim()   || "(not provided)",
+      module:   module         || "(none selected)",
+      subject:  subject.trim(),
+      message:  message.trim(),
+      // Sent as a bare number ("1".."5") so it matches a Google Form
+      // Linear Scale (1 to 5) or Multiple Choice (1/2/3/4/5) question.
+      // Leave blank if unrated — Forms will just record no answer,
+      // as long as that question isn't marked "Required".
+      rating:   rating > 0 ? String(rating) : "",
     };
 
-    // ── If webhook not configured, show success anyway (dev mode) ──────────
-    if (WEBHOOK_URL === "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE") {
-      console.log("Feedback payload (webhook not configured):", payload);
+    // ── Dev mode: Google Form not configured yet ───────────────────────────
+    if (!FORM_IS_READY) {
+      console.log("Feedback payload (Google Form not configured yet):", values);
       await new Promise(r => setTimeout(r, 700));
       setLoading(false);
       setSubmitted(true);
       return;
     }
 
+    // ── Build the Google Form payload ───────────────────────────────────────
+    const formData = new FormData();
+    Object.entries(ENTRY_IDS).forEach(([key, entryId]) => {
+      formData.append(entryId, values[key]);
+    });
+
     try {
-      // no-cors is required for Google Apps Script webhooks from a browser
-      await fetch(WEBHOOK_URL, {
-        method:  "POST",
-        mode:    "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify(payload),
+      // Google Forms' formResponse endpoint doesn't return a readable
+      // response for cross-origin requests, so "no-cors" is required.
+      // We can't inspect the response, but the submission still succeeds
+      // server-side as long as the entry IDs and action URL are correct.
+      await fetch(ACTION_URL, {
+        method: "POST",
+        mode:   "no-cors",
+        body:   formData,
       });
       setSubmitted(true);
     } catch (e) {
@@ -325,6 +349,23 @@ export default function FeedbackPage() {
           </p>
         </div>
       </div>
+
+      {/* ── Dev-mode banner ────────────────────────────────────────── */}
+      {!FORM_IS_READY && (
+        <div style={{
+          maxWidth: 680, margin: "1rem auto 0", padding: "0 1.5rem",
+        }}>
+          <div style={{
+            background: "#FFFBEA", border: "1.5px solid #F5E6A0",
+            borderRadius: 10, padding: "0.65rem 1rem",
+            fontSize: "0.72rem", color: "#7A6000", lineHeight: 1.6,
+          }}>
+            ⚠ Google Form not configured yet — submissions are logged to the
+            browser console only. Set <code>ACTION_URL</code> and{" "}
+            <code>ENTRY_IDS</code> at the top of this file to go live.
+          </div>
+        </div>
+      )}
 
       {/* ── Body ───────────────────────────────────────────────────── */}
       <div style={{
@@ -586,7 +627,7 @@ export default function FeedbackPage() {
                 alignItems: "center",
                 gap: "0.3rem",
               }}>
-                🔒 Saved privately to a Google Sheet — never shared
+                🔒 Submitted via Google Forms — never shared
               </p>
 
               <button
